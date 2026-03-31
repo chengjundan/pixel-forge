@@ -1,0 +1,22 @@
+{
+  "person": {
+    "controlnet": "openpose",
+    "conditioning_scale": 0.7,
+    "reason": "Portraits keep pose and facial layout best with OpenPose guidance."
+  },
+  "animal": {
+    "controlnet": "canny",
+    "conditioning_scale": 0.75,
+    "reason": "Animals usually benefit from stronger edge preservation while staying stylized."
+  },
+  "object": {
+    "controlnet": "canny",
+    "conditioning_scale": 0.8,
+    "reason": "Objects preserve silhouette and product contours best with stronger edge guidance."
+  },
+  "scene": {
+    "controlnet": "depth",
+    "conditioning_scale": 0.5,
+    "reason": "Scenes benefit from lighter depth-preserving spatial structure."
+  }
+}

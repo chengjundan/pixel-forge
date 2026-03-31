@@ -1,0 +1,109 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  PNPM_VERSION: 9
+
+jobs:
+  lint-and-build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Shared types
+      - name: Build shared types
+        run: pnpm build:shared
+
+      # Lint
+      - name: Lint shared
+        run: pnpm lint:shared
+
+      - name: Lint server
+        run: pnpm lint:server
+
+      - name: Lint web
+        run: pnpm --filter @pixel-forge/web lint
+
+      # Type-check web
+      - name: Type-check web
+        run: cd apps/web && npx tsc --noEmit
+
+      # Build
+      - name: Build server
+        run: pnpm build:server
+
+      - name: Build web
+        run: pnpm build:web
+
+  ai-worker-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install AI Worker dependencies
+        run: |
+          cd services/ai-worker
+          pip install -r requirements.txt
+
+      - name: Lint AI Worker
+        run: |
+          pip install ruff
+          cd services/ai-worker
+          ruff check .
+
+  deploy-web:
+    needs: lint-and-build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy to Vercel
+        uses: amondnet/vercel-action@v25
+        with:
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          vercel-args: --prod
+          working-directory: apps/web
+
+  deploy-server:
+    needs: lint-and-build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: |
+          echo "TODO: Configure container registry and deployment target"
+          echo "docker build -t pixel-forge-server -f apps/server/Dockerfile ."
+          echo "docker push <registry>/pixel-forge-server:latest"

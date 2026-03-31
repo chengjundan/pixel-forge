@@ -1,0 +1,17 @@
+{
+  "name": "pixel-forge",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@9.12.3",
+  "scripts": {
+    "dev:web": "pnpm --filter @pixel-forge/web dev",
+    "dev:server": "pnpm --filter @pixel-forge/server dev",
+    "build:web": "pnpm --filter @pixel-forge/web build",
+    "build:shared": "pnpm --filter @pixel-forge/shared build",
+    "build:server": "pnpm --filter @pixel-forge/server build",
+    "build": "pnpm build:shared && pnpm build:server && pnpm build:web",
+    "lint:shared": "pnpm --filter @pixel-forge/shared lint",
+    "lint:server": "pnpm --filter @pixel-forge/server lint",
+    "lint": "pnpm lint:shared && pnpm lint:server"
+  }
+}

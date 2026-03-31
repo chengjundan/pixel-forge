@@ -1,0 +1,50 @@
+{
+  "cute": {
+    "prompt": "anime style, cute, pixel art ready, clean lines, vibrant colors, chibi, round face, big eyes, soft palette, adorable expression",
+    "negative_prompt": "realistic, photo, blurry, noisy, complex background, ugly hands",
+    "prompt_strength": 0.6,
+    "guidance_scale": 7.0,
+    "num_inference_steps": 28,
+    "structure_strength": 0.6,
+    "pixel_art_lora_scale": 0.7,
+    "mock_posterize_bits": 4,
+    "mock_color_boost": 1.18,
+    "mock_contrast_boost": 1.08
+  },
+  "cool": {
+    "prompt": "anime style, cool character design, pixel art ready, sharp lines, dramatic shadows, dark palette, confident pose",
+    "negative_prompt": "realistic, photo, blurry, noisy, washed out colors, complex background",
+    "prompt_strength": 0.58,
+    "guidance_scale": 7.8,
+    "num_inference_steps": 30,
+    "structure_strength": 0.58,
+    "pixel_art_lora_scale": 0.72,
+    "mock_posterize_bits": 3,
+    "mock_color_boost": 1.1,
+    "mock_contrast_boost": 1.18
+  },
+  "realistic": {
+    "prompt": "anime realism, pixel art ready, clean anatomy, subtle shading, preserved facial structure, refined details",
+    "negative_prompt": "blurry, noisy, overexposed, complex background, distorted anatomy",
+    "prompt_strength": 0.45,
+    "guidance_scale": 6.8,
+    "num_inference_steps": 32,
+    "structure_strength": 0.45,
+    "pixel_art_lora_scale": 0.55,
+    "mock_posterize_bits": 5,
+    "mock_color_boost": 1.04,
+    "mock_contrast_boost": 1.06
+  },
+  "chibi": {
+    "prompt": "anime style, extreme chibi proportions, pixel art ready, oversized head, tiny body, playful pose, bright palette",
+    "negative_prompt": "realistic, photo, blurry, noisy, mature proportions, complex background",
+    "prompt_strength": 0.68,
+    "guidance_scale": 7.2,
+    "num_inference_steps": 26,
+    "structure_strength": 0.65,
+    "pixel_art_lora_scale": 0.8,
+    "mock_posterize_bits": 4,
+    "mock_color_boost": 1.2,
+    "mock_contrast_boost": 1.1
+  }
+}
